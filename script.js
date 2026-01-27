@@ -21,9 +21,12 @@ let cancelBtn = document.querySelector("#cancel-btn");
 addBtn.onclick = () => addBtnAction(newBookDialog, dialogForm);
 
 cancelBtn.onclick = () => {
-    dialogForm.reset();
     newBookDialog.close();
 }
+
+newBookDialog.addEventListener("close", () => {
+    dialogForm.reset();
+});
 
 function Book(title, author, pagesNum, isRead) {
     this.id = crypto.randomUUID();
