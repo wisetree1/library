@@ -171,7 +171,6 @@ dialogForm.addEventListener("submit", (e) => {
     let formData = new FormData(dialogForm);
     let book = new Book(formData.get('book-title'), formData.get('book-author'), formData.get('book-pages-num'), formData.get('book-read'));
 
-    console.log(book);
     let bookEdit = formData.get("book-edit");
     if (bookEdit != "") {
         htmlEditBook(book, bookEdit);
@@ -206,7 +205,6 @@ function editBtnAction(parentBookContainer, form) {
     form.elements["book-pages-num"].value = parentBookContainer.querySelector(".pages-num").textContent;
     form.elements["book-read"].checked = parentBookContainer.classList.contains("read");
     form.elements["book-edit"].value = parentBookContainer.dataset.id;
-    console.log(parentBookContainer.dataset.id);
 
     newBookDialog.showModal();
 }
