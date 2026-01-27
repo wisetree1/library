@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./css/modern-normalize.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./script.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+    <button type="button" class="add-btn clickable">New book</button>
+    <div class="books-container">
+        <div class="book read" data-id="bc528ca0-3791-4f48-ab06-17fd8b42d2f3">
+            <p class="title">The Alchemist</p>
+            <p class="description"><span class="author">Paulo Coelho</span>, <span class="pages-num">208</span> pages</p>
+            <div class="bottom-row">
+                <button class="read-btn" type="button">
+                    <svg class="clickable hoverable" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"></path></svg>
+                </button>
+                <div class="right-side">
+                    <button class="edit-btn" type="button">
+                        <svg class="clickable hoverable" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                    </button>
+                    <button class="delete-btn" type="button">
+                        <svg class="clickable hoverable" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="new-book-dialog">
+        <form method="dialog" class="dialog-form">
+            <label for="book-title">
+                Book title:
+                <input type="text" id="book-title" name="book-title" required
+                title="Please enter the title of your book">
+            </label>
+            <label for="book-author">
+                Book author:
+                <input type="text" id="book-author" name="book-author" required
+                title="Please enter the author of your book">
+            </label>
+            <label for="book-pages-num">
+                Number of pages:
+                <input type="number" id="book-pages-num" name="book-pages-num"
+                min="1" max="10000" required
+                title="Please enter the number of pages in your book">   
+            </label>
+            <label for="book-read">
+                Have you finished reading it?
+                <input type="checkbox" id="book-read" name="book-read" checked
+                title="Please check the box if the book you've entered has been read">
+            </label>
+
+            <input type="text" style="display: none;" name="book-edit" id="book-edit" value="">
+
+            <div class="buttons">
+                <button class="clickable" id="cancel-btn" value="cancel" formmethod="dialog" type="button">Cancel</button>
+                <button class="clickable" id="confirm-btn" value="confirm" type="submit">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

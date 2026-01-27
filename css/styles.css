@@ -1,0 +1,172 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgb(217, 217, 217);
+
+    padding-top: 10vh;
+
+    --light-blue: #1992d4;
+    --default-shadow: rgba(0, 0, 0, 0.24) 2px 2px 6px 1px;
+    --bleak-blue: rgba(161, 171, 219, 0.532);
+}
+
+.add-btn {
+    margin-bottom: 10vh;
+    
+    font-size: 1.3rem;
+}    
+
+.books-container {
+    max-width: 80vw;
+    padding-bottom: 2rem;
+
+    display: grid;
+    gap: 20px;
+    grid-template-rows: 22rem;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    
+    .book {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background-color: white;
+        
+        padding: 30px 20px;
+        
+        min-height: 22rem;
+        overflow: auto;
+
+        border-radius: 3%;
+        box-shadow: var(--default-shadow);
+
+        .title {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+        
+        .description {
+            font-size: 1.3rem;
+
+            span {
+                display: inline-block;
+            }
+        }
+        
+        .bottom-row {
+            margin-top: auto;
+            
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            .right-side {
+                display: flex;
+                gap: 0.75rem;
+            }
+
+            svg {
+                fill: var(--light-blue);
+                width: 2.1rem;
+                height: auto;
+            }
+
+            button {
+                border: none;
+                background: none;
+            }
+        }
+    }
+
+    .book.read {
+        background-color: rgb(179, 255, 179);
+    }
+
+    .book.not-read {
+        background-color: rgb(255, 179, 179);
+    }
+}
+
+p {
+    margin: 0;
+}
+
+.dialog-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    font-size: 1.3rem;
+    padding: 2rem 1.5rem;
+    
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+    
+    input {
+        width: 100%;
+        border-radius: 10px;
+        padding: 0.4rem 0.7rem;
+    }
+    
+    input[type="checkbox"] {
+        height: 2rem;
+    }
+    
+    input:user-invalid {
+        border-color: rgb(255, 75, 75);
+    }
+    
+    input:user-valid {
+        border-color: rgb(75, 255, 87);
+    }
+
+    button {
+        font-size: 1.1rem;    
+    }
+    
+    .buttons {
+        margin-top: auto;
+        
+        display: flex;
+        justify-content: space-evenly;
+    }
+}
+
+.add-btn, .dialog-form button {
+    font-weight: 500;
+    
+    background-color: var(--light-blue);
+    color: white;
+    padding: 0.65rem 1.25rem;
+    
+    border-radius: 100px;
+    border: none;
+    border: 3px rgba(0, 0, 0, 0) solid;
+    box-shadow: var(--default-shadow);
+}
+
+button:hover, button:focus {
+    border: 3px rgb(115, 0, 255) solid;   
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:active {
+    transform: translateY(4px);
+}
+
+.hoverable:hover {
+    background-color: var(--bleak-blue);
+    border-radius: 50%;
+    box-shadow: var(--default-shadow);
+}
+
+svg {
+    display: block;
+}
