@@ -28,12 +28,19 @@ newBookDialog.addEventListener("close", () => {
     dialogForm.reset();
 });
 
-function Book(title, author, pagesNum, isRead) {
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pagesNum = +pagesNum;
-    this.isRead = isRead !== null;    
+class Book {
+    id = crypto.randomUUID();
+    title;
+    author;
+    pagesNum;
+    isRead;
+    
+    constructor(title, author, pagesNum, isRead) {
+        this.title = title;
+        this.author = author;
+        this.pagesNum = pagesNum;
+        this.isRead = (isRead !== null && isRead === "on");
+    }
 }
 
 function createCardBottomRow() {
@@ -211,8 +218,6 @@ function editBtnAction(parentBookContainer, form) {
 
     newBookDialog.showModal();
 }
-
-
 
 function deleteBtnAction(parentBookContainer) {
     if (parentBookContainer === null) {
